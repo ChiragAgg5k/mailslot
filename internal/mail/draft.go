@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	netmail "net/mail"
+	"slices"
 	"strings"
 )
 
@@ -80,6 +81,16 @@ func (message Message) Reply(body string, everyone bool, own []string) Draft {
 		draft.Cc = append(draft.Cc, other.Address)
 	}
 	return draft
+}
+
+// Copy adds copied recipients, skipping any address the draft already goes to.
+func (draft *Draft) Copy(addresses []string) {
+	for _, other := range addresses {
+		known := func(existing string) bool { return strings.EqualFold(address(existing), address(other)) }
+		if !slices.ContainsFunc(draft.To, known) && !slices.ContainsFunc(draft.Cc, known) {
+			draft.Cc = append(draft.Cc, other)
+		}
+	}
 }
 
 func (message Message) quoted() string {

@@ -98,6 +98,7 @@ git log -5 | mailslot send --to team@example.com --subject 'Latest commits' --bo
 mailslot send --from sam@example.com --signature Work --to dana@example.com --subject 'Hello' --body 'Hi Dana'
 
 mailslot reply 1006 --body 'Thanks, that works.'
+mailslot reply 1006 --cc priya@example.com --body 'Thanks, that works.'
 mailslot reply 1006 --all --body-file answer.txt --send
 ```
 

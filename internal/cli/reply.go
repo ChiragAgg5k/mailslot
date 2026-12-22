@@ -10,6 +10,7 @@ func (app *application) reply() *cobra.Command {
 	var composition composition
 	var mailbox string
 	var everyone bool
+	var copied []string
 	command := &cobra.Command{
 		Use:   "reply <id>",
 		Short: "Answer a message",
@@ -40,6 +41,7 @@ func (app *application) reply() *cobra.Command {
 				return err
 			}
 			draft := original.Reply(body, everyone, account.Addresses)
+			draft.Copy(copied)
 			composition.sign(&draft, account)
 			draft.Attachments = files
 			return app.compose(command, draft)
@@ -47,6 +49,7 @@ func (app *application) reply() *cobra.Command {
 	}
 	mailboxFlag(command, &mailbox)
 	command.Flags().BoolVar(&everyone, everyoneName, false, "copy the other recipients of the original")
+	command.Flags().StringArrayVar(&copied, ccName, nil, "copied recipient (repeatable)")
 	composition.flags(command)
 	return changing(command)
 }
