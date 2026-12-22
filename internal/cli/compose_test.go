@@ -194,7 +194,7 @@ func TestReplyDraft(t *testing.T) {
 }
 
 func TestReplyAll(t *testing.T) {
-	execute(t, "reply", "1001", "-a", "Work", "--all", "--body", "Thursday works.", "--from", composeAlias).succeeded(t)
+	execute(t, "reply", "1001", "-a", "Work", "--all", "--cc", "robin@example.com", "--cc", "Priya.Lindqvist@example.com", "--body", "Thursday works.", "--from", composeAlias).succeeded(t)
 	draft := composeFind(t, composeDrafts, "Re: Quarterly planning")
 	if draft.Sender != composeAlias {
 		t.Fatalf("reply sender %q", draft.Sender)
@@ -203,7 +203,7 @@ func TestReplyAll(t *testing.T) {
 	for _, address := range draft.Cc {
 		copied = append(copied, address.Address)
 	}
-	if got, want := strings.Join(copied, ","), "priya.lindqvist@example.com"; got != want {
+	if got, want := strings.Join(copied, ","), "priya.lindqvist@example.com,robin@example.com"; got != want {
 		t.Fatalf("reply --all copied %s, want %s", got, want)
 	}
 }

@@ -57,6 +57,7 @@ mailslot search INV-2041 --body --since 2026-10-01 -a Work --json
 ```sh
 mailslot send -a Work --to dana@example.com --subject 'Notes' --body-file notes.txt --json
 mailslot reply 1006 -a Work --body 'Thanks, that works.' --json
+mailslot reply 1006 -a Work --cc priya@example.com --body 'Thanks, that works.' --json
 mailslot reply 1006 -a Work --all --body-file answer.txt --json
 ```
 
