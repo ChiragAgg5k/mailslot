@@ -20,7 +20,7 @@ function main(request) {
   const draft = Mail.OutgoingMessage({
     subject: request.subject,
     content: request.body,
-    visible: !request.send,
+    visible: true,
     sender: sender,
   });
   Mail.outgoingMessages.push(draft);
