@@ -123,7 +123,7 @@ mailslot archive 1008 1010 --dry-run
 mailslot delete 1012 -m Archive
 ```
 
-- `archive` moves to the account's archive mailbox (`Archive` or `Archives`). Gmail has none: it archives by removing the Inbox label, which no scripting command does. `archive --gui` clicks Mail's own Archive command instead, which works on Gmail but needs Accessibility, an unlocked screen and Mail on the current desktop, and takes over the screen while it runs.
+- `archive` moves to the account's archive mailbox (`Archive` or `Archives`). Gmail has none: it archives by removing the Inbox label, which no scripting command does. `archive --gui` presses Mail's own Archive button instead, which works on Gmail but needs Accessibility, an unlocked screen and the Archive button in the toolbar of Mail's message window. Mail stays in the background while it runs.
 - `delete` moves to the account's Trash (`Trash`, `Deleted Items`, `Deleted Messages` or `Bin`). Nothing is ever erased: a message already in the Trash is left there with exit code 2, and emptying the Trash is up to you in Mail.
 - `move` only moves between mailboxes of the same account.
 

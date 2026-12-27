@@ -39,6 +39,6 @@ func (app *application) archive() *cobra.Command {
 	}
 	mailboxFlag(command, &mailbox)
 	dryRunFlag(command, &dryRun)
-	command.Flags().BoolVar(&gui, guiName, false, "click Mail's own Archive command, which also archives Gmail; needs Accessibility, an unlocked screen and Mail in front, and takes over the screen while it runs")
+	command.Flags().BoolVar(&gui, guiName, false, "press Mail's own Archive button, which also archives Gmail; needs Accessibility and an unlocked screen, and leaves Mail in the background")
 	return changing(command)
 }
